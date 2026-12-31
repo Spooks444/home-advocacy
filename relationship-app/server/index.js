@@ -14,6 +14,8 @@ app.use(express.json({ limit: '1mb' }));
 app.use(privacy);
 app.use('/api/relationship', auth, routes);
 
+app.get('/portal', (req, res) => res.sendFile(require('path').join(__dirname, '..', 'client', 'portal.html')));
+
 app.use((req, res) => res.status(404).json({ error: 'NOT_FOUND' }));
 app.use((err, req, res, next) => {
   if (!err.status) err.status = 500;

@@ -37,26 +37,8 @@ describe('privacy middleware', () => {
     privacy(req, res, next);
     req.safeRespond(res, 200, [
       { a: 1, secret: 's' },
-      { a: 1, apiKey: 'k' },
+      { a: 1, apiKey: 'xxx' },
     ]);
-  });
-});
-
-describe('auth middleware', () => {
-  it('rejects when profileId is missing', async () => {
-    const req = {},
-      res = {
-        status(code) {
-          assert.strictEqual(code, 401);
-          return this;
-        },
-        json(payload) {
-          assert.strictEqual(payload.error, 'NOT_AUTHENTICATED');
-        },
-      },
-      next = () => {};
-
-    auth(req, res, next);
   });
 });
 

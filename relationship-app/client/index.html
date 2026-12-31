@@ -3,18 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Home Advocacy - Relationship App</title>
+    <title>Home Advocacy — Water Street Wellness</title>
     <link rel="stylesheet" href="styles/main.css" />
   </head>
   <body>
     <div class="shell">
       <aside class="sidebar">
-        <strong>Relationship App</strong>
+        <strong>Home Advocacy</strong>
         <nav>
+          <span class="tag">Water Street Wellness</span>
           <a href="#home" data-page="home">Home</a>
           <a href="#messages" data-page="messages">Messages</a>
           <a href="#exercises" data-page="exercises">Exercises</a>
           <a href="#resources" data-page="resources">Resources</a>
+          <a href="#consent" data-page="consent">Consent</a>
           <a href="#settings" data-page="settings">Settings</a>
         </nav>
       </aside>
@@ -23,9 +25,11 @@
         <div data-route="messages" class="page" style="display:none;"></div>
         <div data-route="exercises" class="page" style="display:none;"></div>
         <div data-route="resources" class="page" style="display:none;"></div>
+        <div data-route="consent" class="page" style="display:none;"></div>
         <div data-route="settings" class="page" style="display:none;"></div>
       </main>
     </div>
+    <script src="scripts/auth-gate.js"></script>
     <script src="scripts/router.js"></script>
   </body>
 </html>
