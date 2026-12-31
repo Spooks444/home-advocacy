@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home Advocacy — Water Street Wellness</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <strong>Home Advocacy</strong>
+        <nav>
+          <span class="tag">Water Street Wellness</span>
+          <a href="#portal" data-page="portal">Sign In</a>
+        </nav>
+      </aside>
+      <main class="content">
+        <div data-route="portal" class="page">
+          <div class="card" style="max-width: 360px; margin: 0 auto;">
+            <h2>Household Login</h2>
+            <p class="tag">Enter the household token and profile ID provided by your care team.</p>
+            <form id="login-form" style="display: flex; flex-direction: column; gap: 10px;">
+              <label class="input">Household token<input id="token" type="text" autocomplete="off" /></label>
+              <label class="input">Profile ID<input id="profile" type="text" autocomplete="off" /></label>
+              <button class="btn" type="submit">Enter App</button>
+            </form>
+            <p id="login-error" style="color: var(--danger); display:none; margin-top:10px;"></p>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="scripts/router.js"></script>
+    <script src="scripts/auth-gate.js"></script>
+    <script>
+      (function () {
+        const form = document.getElementById('login-form');
+        const error = document.getElementById('login-error');
+        if (!form) return;
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          error.style.display = 'none';
+          const token = String(document.getElementById('token').value || '').trim();
+          const profileId = String(document.getElementById('profile').value || '').trim();
+          if (!token || !profileId) {
+            error.textContent = 'Both fields are required.';
+            error.style.display = 'block';
+            return;
+          }
+          try { localStorage.setItem('relationship-app:session', JSON.stringify({ token, profileId })); } catch {}
+          window.location = '#home';
+        });
+      })();
+    </script>
+  </body>
+</html>

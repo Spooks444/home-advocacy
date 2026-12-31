@@ -1,0 +1,12 @@
+<div class="card">
+  <h2>Consent</h2>
+  <p class="tag">Review and manage consent settings for this household profile.</p>
+  <form id="consent-form" style="display:flex; flex-direction:column; gap:12px; margin-top:12px;">
+    <label class="input">Purpose<input id="purpose" class="input" placeholder="e.g. messaging, care planning" /></label>
+    <label style="display:flex; gap:8px; align-items:center;"><input id="granted" type="checkbox" /> Granted</label>
+    <label class="input">Scope<input id="scope" class="input" placeholder="household, care-team, provider" /></label>
+    <label class="input">Retention days<input id="retention" class="input" type="number" min="1" max="3650" /></label>
+    <button class="btn" type="submit">Save consent</button>
+  </form>
+  <p id="consent-status" style="margin-top:10px;"></p>
+</div>
